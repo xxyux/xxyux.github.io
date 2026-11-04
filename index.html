@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xiangrui Yu (余湘锐)</title>
+  <meta name="description" content="Xiangrui Yu: pretraining infrastructure engineer at Baidu, working on optimizers and distributed training for ERNIE.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+
+  <header class="profile">
+    <!-- Replace with your photo: put it at assets/photo.jpg and change src. -->
+    <img src="assets/avatar.svg" alt="Xiangrui Yu">
+    <div>
+      <h1>Xiangrui Yu <span class="cn">余湘锐</span></h1>
+      <p class="role">Pretraining Infrastructure Engineer, Baidu &middot; Beijing</p>
+      <div class="links">
+        <a href="mailto:yxr010527@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=8XNC1E0AAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://github.com/xxyux">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      I am a pretraining infrastructure engineer at Baidu (BMU), where I own the
+      optimizer infrastructure for <a href="https://arxiv.org/abs/2602.04705">ERNIE</a>.
+      I bring new optimizers, such as Muon-style orthogonalized updates, into
+      large-scale distributed training and make them fast: sharded optimizer
+      states, fused kernels, and checkpoint save, load and resharding. I also work
+      on distributed training performance in general: parallel strategies,
+      communication overlap, and GPU throughput.
+    </p>
+    <p>
+      Before Baidu, I received my MPhil from
+      <a href="https://www.hkust-gz.edu.cn/">HKUST (Guangzhou)</a>, where I worked
+      on efficient LLM inference and sparse computation on GPUs.
+    </p>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="entry">
+      <div class="what">
+        <b>Baidu, BMU Pretraining Infrastructure</b>
+        <span>Optimizer Infrastructure Owner for ERNIE</span>
+        <ul>
+          <li>Built <a href="https://www.paddlepaddle.org.cn/documentation/docs/en/api/paddle/optimizer/Muon_en.html"><code>paddle.optimizer.Muon</code></a>:
+            Newton&ndash;Schulz orthogonalized momentum for 2D weights, AdamW for the rest
+            (<a href="https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/optimizer/muon.py">source</a>).</li>
+          <li>Built <a href="https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/distributed/fleet/meta_optimizers/muon_sharding_optimizer.py"><code>MuonShardingOptimizer</code></a>:
+            sharding stage 1 for Muon, which assigns whole matrices to owner ranks so
+            orthogonalization stays local and shards the other parameters element-wise.</li>
+          <li>Contributor to the <a href="https://arxiv.org/abs/2602.04705">ERNIE 5.0</a> pretraining.</li>
+        </ul>
+      </div>
+      <div class="when">2025 &ndash; Present</div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="what">
+        <b>The Hong Kong University of Science and Technology (Guangzhou)</b>
+        <span>MPhil, Data Science and Analytics Thrust</span>
+      </div>
+      <div class="when">2023 &ndash; 2025</div>
+    </div>
+    <div class="entry">
+      <div class="what">
+        <b>China University of Petroleum, Beijing</b>
+        <span>B.Eng. in Computer Science and Technology</span>
+      </div>
+      <div class="when">2019 &ndash; 2023</div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <p class="note">
+      Full list on <a href="https://scholar.google.com/citations?user=8XNC1E0AAAAJ&amp;hl=en">Google Scholar</a>.
+    </p>
+
+    <div class="pub">
+      <div class="venue">ICS 2026</div>
+      <div>
+        <div class="title">DynSpAttn: Efficient Attention via Dual-Side Dynamic Sparsity on Sparse Tensor Cores</div>
+        <div class="authors"><span class="me">X. Yu</span>, R. Fan, Z. Li, W. Luo, G. Gong, X. Chu</div>
+        <div class="where">40th ACM International Conference on Supercomputing (ICS), 2026</div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="venue">ASPLOS 2026</div>
+      <div>
+        <div class="title">ZipServ: Fast and Memory-Efficient LLM Inference with Hardware-Aware Lossless Compression</div>
+        <div class="authors">R. Fan, <span class="me">X. Yu</span>, X. Pan, Z. Li, W. Luo, Q. Wang, W. Wang, X. Chu</div>
+        <div class="where">31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), 2026</div>
+        <div class="tags">
+          <a href="https://arxiv.org/abs/2603.17435">arXiv</a>
+          <a href="https://github.com/xxyux/ZipServ">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="venue">PPoPP 2026</div>
+      <div>
+        <div class="title">ROME: Maximizing GPU Efficiency for All-Pairs Shortest Path via Taming Fine-Grained Irregularities</div>
+        <div class="authors">W. Luo, Y. Chen, <span class="me">X. Yu</span>, Q. Wang, R. Fan, H. Liu, X. Chu</div>
+        <div class="where">31st ACM SIGPLAN Annual Symposium on Principles and Practice of Parallel Programming (PPoPP), 2026</div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="venue preprint">arXiv 2026</div>
+      <div>
+        <div class="title">ERNIE 5.0 Technical Report</div>
+        <div class="authors">ERNIE Team (contributor)</div>
+        <div class="where">arXiv:2602.04705, 2026</div>
+        <div class="tags"><a href="https://arxiv.org/abs/2602.04705">arXiv</a></div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="venue">EuroSys 2025</div>
+      <div>
+        <div class="title">SpInfer: Leveraging Low-Level Sparsity for Efficient Large Language Model Inference on GPUs</div>
+        <div class="authors">R. Fan, <span class="me">X. Yu</span>, P. Dong, Z. Li, G. Gong, Q. Wang, W. Wang, X. Chu</div>
+        <div class="where">20th European Conference on Computer Systems (EuroSys), 2025</div>
+        <div class="award">Best Paper Award</div>
+        <div class="tags">
+          <a href="https://cse.hkust.edu.hk/~weiwa/papers/eurosys25-fall-spinfer.pdf">PDF</a>
+          <a href="https://github.com/xxyux/SpInfer">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="venue">CCGrid 2023</div>
+      <div>
+        <div class="title">Balancing Computation and Communication in Distributed Sparse Matrix-Vector Multiplication</div>
+        <div class="authors">H. Mi, <span class="me">X. Yu</span>, X. Yu, S. Wu, W. Liu</div>
+        <div class="where">23rd IEEE/ACM International Symposium on Cluster, Cloud and Internet Computing (CCGrid), 2023</div>
+        <div class="tags">
+          <a href="https://ieeexplore.ieee.org/document/10171520">Paper</a>
+          <a href="https://github.com/xxyux/Distributed-SpMV">Code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="awards">
+    <h2>Awards</h2>
+    <ul class="plain">
+      <li>Best Paper Award, EuroSys 2025 (SpInfer)</li>
+    </ul>
+  </section>
+
+  <footer>
+    &copy; 2026 Xiangrui Yu &middot; Last updated November 2026
+  </footer>
+
+</main>
+</body>
+</html>
