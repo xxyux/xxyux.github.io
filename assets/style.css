@@ -110,6 +110,9 @@ ul.plain li { margin-bottom: 6px; }
 .tags a { margin-right: 10px; }
 .note { color: var(--muted); font-size: 0.9rem; }
 
+.github-card { display: block; max-width: 720px; }
+.github-card img { display: block; width: 100%; height: auto; }
+
 footer {
   margin-top: 56px;
   padding-top: 16px;

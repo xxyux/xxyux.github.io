@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Xiangrui Yu (余湘锐)</title>
-  <meta name="description" content="Xiangrui Yu: pretraining infrastructure engineer at Baidu, working on optimizers and distributed training for ERNIE.">
+  <meta name="description" content="Xiangrui Yu: pretraining infrastructure engineer at Baidu, working on distributed optimizers, attention kernels, and training reproducibility for ERNIE.">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
 </head>
@@ -30,11 +30,11 @@
     <p>
       I am a pretraining infrastructure engineer at Baidu (BMU), where I own the
       optimizer infrastructure for <a href="https://arxiv.org/abs/2602.04705">ERNIE</a>.
-      I bring new optimizers, such as Muon-style orthogonalized updates, into
-      large-scale distributed training and make them fast: sharded optimizer
-      states, fused kernels, and checkpoint save, load and resharding. I also work
-      on distributed training performance in general: parallel strategies,
-      communication overlap, and GPU throughput.
+      I build distributed optimizers for large-scale pretraining, from Muon
+      updates and per-group optimizer composition to sharded state and
+      checkpointing. I also work on attention kernels and training
+      reproducibility, including deterministic backward passes for
+      FlashAttention and FlashMask.
     </p>
     <p>
       Before Baidu, I received my MPhil from
@@ -50,17 +50,32 @@
         <b>Baidu, BMU Pretraining Infrastructure</b>
         <span>Optimizer Infrastructure Owner for ERNIE</span>
         <ul>
-          <li>Built <a href="https://www.paddlepaddle.org.cn/documentation/docs/en/api/paddle/optimizer/Muon_en.html"><code>paddle.optimizer.Muon</code></a>:
-            Newton&ndash;Schulz orthogonalized momentum for 2D weights, AdamW for the rest
-            (<a href="https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/optimizer/muon.py">source</a>).</li>
-          <li>Built <a href="https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/distributed/fleet/meta_optimizers/muon_sharding_optimizer.py"><code>MuonShardingOptimizer</code></a>:
-            sharding stage 1 for Muon, which assigns whole matrices to owner ranks so
-            orthogonalization stays local and shards the other parameters element-wise.</li>
-          <li>Contributor to the <a href="https://arxiv.org/abs/2602.04705">ERNIE 5.0</a> pretraining.</li>
+          <li>Contributor to <a href="https://arxiv.org/abs/2602.04705">ERNIE 5.0</a> pretraining.</li>
         </ul>
       </div>
       <div class="when">2025 &ndash; Present</div>
     </div>
+  </section>
+
+  <section id="open-source">
+    <h2>Selected Open-Source Contributions</h2>
+    <ul class="plain">
+      <li><strong><a href="https://github.com/PaddlePaddle/Paddle/pull/79844">MixedOptimizer</a></strong> &mdash;
+        different parameter groups can use different optimizers and hyperparameters in one distributed run.
+        <code>MixedShardingOptimizer</code> keeps matrices whole when their update rules require it and can shard other parameters element-wise.</li>
+      <li><strong>Deterministic FlashAttention and FlashMask v3</strong> &mdash;
+        added <a href="https://github.com/PaddlePaddle/flash-attention/pull/93">deterministic backward kernels</a>,
+        <a href="https://github.com/PaddlePaddle/Paddle/pull/76496">integrated them into Paddle</a>, and
+        <a href="https://github.com/PaddlePaddle/flash-attention/pull/144">made empty-tile skipping compatible with deterministic scheduling</a>.</li>
+      <li><strong><a href="https://github.com/PaddlePaddle/Paddle/pull/78335">Distributed Muon</a></strong> &mdash;
+        assigned matrices to owner ranks to keep Newton&ndash;Schulz updates local, then improved the update path with
+        <a href="https://github.com/PaddlePaddle/Paddle/pull/79482">batched Newton&ndash;Schulz</a> and
+        <a href="https://github.com/PaddlePaddle/Paddle/pull/79694">symmetric GEMM</a>.</li>
+      <li><strong><a href="https://github.com/PaddlePaddle/Paddle/pull/76886">Memory-efficient variable-length attention</a></strong> &mdash;
+        removed padding from the log-sum-exp buffer in FlashAttention and FlashMask v2, so it scales with the actual token count.</li>
+      <li><strong><a href="https://github.com/PaddlePaddle/Paddle/pull/78716">Model-aware Muon sharding</a></strong> &mdash;
+        let frameworks define how QKV and FFN weights are split for updates and let the optimizer discover communication groups from parameter metadata.</li>
+    </ul>
   </section>
 
   <section id="education">
@@ -79,6 +94,16 @@
       </div>
       <div class="when">2019 &ndash; 2023</div>
     </div>
+  </section>
+
+  <section id="organizations">
+    <h2>Organizations</h2>
+    <ul class="plain">
+      <li><strong><a href="https://github.com/HPMLL">HPMLL</a></strong> &mdash;
+        High Performance Machine Learning Laboratory, HKUST (Guangzhou)</li>
+      <li><strong><a href="https://github.com/PaddlePaddle">PaddlePaddle</a></strong> &mdash;
+        Open-source deep learning framework</li>
+    </ul>
   </section>
 
   <section id="publications">
@@ -163,8 +188,18 @@
     </ul>
   </section>
 
+  <section id="github-contributions">
+    <h2>GitHub Contributions</h2>
+    <p class="note">Public code additions attributed to me, including personal repositories, forks, and upstream pull requests.</p>
+    <a class="github-card" href="https://github.com/xxyux/xxyux/blob/main/assets/contributions.md">
+      <img src="https://raw.githubusercontent.com/xxyux/xxyux/main/assets/contributions-dark.svg"
+        alt="My contributions by language. Open the data table and methodology."
+        width="720" height="250" loading="lazy" decoding="async">
+    </a>
+  </section>
+
   <footer>
-    &copy; 2026 Xiangrui Yu &middot; Last updated November 2026
+    &copy; 2026 Xiangrui Yu &middot; Last updated December 2026
   </footer>
 
 </main>
