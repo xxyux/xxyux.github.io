@@ -59,22 +59,27 @@
 
   <section id="open-source">
     <h2>Selected Open-Source Contributions</h2>
+    <h3 id="optimizers">Optimizers</h3>
     <ul class="plain">
       <li><strong><a href="https://github.com/PaddlePaddle/Paddle/pull/79844">MixedOptimizer</a></strong> &mdash;
         different parameter groups can use different optimizers and hyperparameters in one distributed run.
         <code>MixedShardingOptimizer</code> keeps matrices whole when their update rules require it and can shard other parameters element-wise.</li>
-      <li><strong>Deterministic FlashAttention and FlashMask v3</strong> &mdash;
-        added <a href="https://github.com/PaddlePaddle/flash-attention/pull/93">deterministic backward kernels</a>,
-        <a href="https://github.com/PaddlePaddle/Paddle/pull/76496">integrated them into Paddle</a>, and
-        <a href="https://github.com/PaddlePaddle/flash-attention/pull/144">made empty-tile skipping compatible with deterministic scheduling</a>.</li>
       <li><strong><a href="https://github.com/PaddlePaddle/Paddle/pull/78335">Distributed Muon</a></strong> &mdash;
         assigned matrices to owner ranks to keep Newton&ndash;Schulz updates local, then improved the update path with
         <a href="https://github.com/PaddlePaddle/Paddle/pull/79482">batched Newton&ndash;Schulz</a> and
         <a href="https://github.com/PaddlePaddle/Paddle/pull/79694">symmetric GEMM</a>.</li>
-      <li><strong><a href="https://github.com/PaddlePaddle/Paddle/pull/76886">Memory-efficient variable-length attention</a></strong> &mdash;
-        removed padding from the log-sum-exp buffer in FlashAttention and FlashMask v2, so it scales with the actual token count.</li>
       <li><strong><a href="https://github.com/PaddlePaddle/Paddle/pull/78716">Model-aware Muon sharding</a></strong> &mdash;
         let frameworks define how QKV and FFN weights are split for updates and let the optimizer discover communication groups from parameter metadata.</li>
+    </ul>
+
+    <h3 id="attention">Attention</h3>
+    <ul class="plain">
+      <li><strong>Deterministic FlashAttention and FlashMask v3</strong> &mdash;
+        added <a href="https://github.com/PaddlePaddle/flash-attention/pull/93">deterministic backward kernels</a>,
+        <a href="https://github.com/PaddlePaddle/Paddle/pull/76496">integrated them into Paddle</a>, and
+        <a href="https://github.com/PaddlePaddle/flash-attention/pull/144">made empty-tile skipping compatible with deterministic scheduling</a>.</li>
+      <li><strong><a href="https://github.com/PaddlePaddle/Paddle/pull/76886">Memory-efficient variable-length attention</a></strong> &mdash;
+        removed padding from the log-sum-exp buffer in FlashAttention and FlashMask v2, so it scales with the actual token count.</li>
     </ul>
   </section>
 
